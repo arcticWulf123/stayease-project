@@ -1,0 +1,5 @@
+# Keep environment variables out of version control
+.env
+
+# Prisma Client is generated from prisma/schema.prisma on build
+/src/generated/prisma
