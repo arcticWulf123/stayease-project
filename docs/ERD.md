@@ -21,6 +21,6 @@ Full ERD and rules: see PLAN.md section 6.
 
 ## TODO
 
-- [ ] Finalize fields, constraints, and indexes
-- [ ] Write Prisma schema
-- [ ] Create initial migration
+- [x] Finalize fields, constraints, and indexes
+- [x] Write Prisma schema (`server/prisma/schema.prisma`)
+- [x] Create initial migration (plus CHECK constraints migration)

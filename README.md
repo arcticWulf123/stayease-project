@@ -10,8 +10,11 @@ Transient accommodation booking system. See [PLAN.md](PLAN.md) for the full spec
 
 ## Getting started
 
+Requires PostgreSQL with a `stayease` database. Copy `server/.env.example` to `server/.env` and set `DATABASE_URL`.
+
 ```bash
 npm install
+npm run build --workspace server   # generates the Prisma client (ignored by git)
 
 # terminal 1
 npm run dev:server
