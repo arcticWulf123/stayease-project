@@ -4,9 +4,10 @@ import { Button } from "./Button";
 interface LayoutProps {
   children: ReactNode;
   onLogoClick?: () => void;
+  onAdminClick?: () => void;
 }
 
-export function Layout({ children, onLogoClick }: LayoutProps) {
+export function Layout({ children, onLogoClick, onAdminClick }: LayoutProps) {
   return (
     <div className="layout">
       <header className="navbar">
@@ -50,6 +51,17 @@ export function Layout({ children, onLogoClick }: LayoutProps) {
             <a href="#privacy">Privacy Policy</a>
             <a href="#cancellation">Cancellation Policy</a>
             <a href="#contact">Contact Front Desk</a>
+            {onAdminClick && (
+              <a
+                href="#admin"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onAdminClick();
+                }}
+              >
+                Admin Portal
+              </a>
+            )}
           </div>
         </div>
       </footer>
