@@ -899,7 +899,7 @@ a {
   color: var(--text-primary);
 }
 
-.amenity-detail-card span {
+.amenity-detail-card span:not(.amenity-icon-box) {
   display: block;
   margin-top: 2px;
   font-size: 12px;
