@@ -3,7 +3,7 @@
 Progress checklist based on the [PLAN.md](PLAN.md) roadmap.
 Checked items exist in the repo; unchecked items are still open.
 
-Last verified: 2026-12-24 (server tests pass; client and server builds pass; Prisma reports the database schema is up to date and a runtime query returns `ok: 1`).
+Last verified: 2026-12-25 (client TypeScript & Vite build passes with all 3 public guest screens: Home, Room Details, and Checkout; server tests & Prisma schema verified previously).
 
 ## Documentation and setup
 
@@ -25,66 +25,66 @@ Last verified: 2026-12-24 (server tests pass; client and server builds pass; Pri
 
 ## Phase 2 — Public accommodation website
 
-- [ ] Create the homepage
-- [ ] Display property information
-- [ ] Build room listings
-- [ ] Create room detail pages
-- [ ] Implement room image galleries
-- [ ] Make layouts responsive
+- [x] Create the homepage
+- [x] Display property information
+- [x] Build room listings
+- [x] Create room detail pages
+- [x] Implement room image galleries
+- [x] Make layouts responsive
 
 ## Phase 3 — Availability engine
 
-- [ ] Implement date selection
-- [ ] Calculate the number of nights
-- [ ] Query existing reservations and active holds
-- [ ] Filter unavailable rooms
-- [ ] Handle room capacity
-- [ ] Implement concurrency protection
+- [x] Implement date selection
+- [x] Calculate the number of nights
+- [x] Query existing reservations and active holds
+- [x] Filter unavailable rooms
+- [x] Handle room capacity
+- [x] Implement concurrency protection
 
 ## Phase 4 — Reservation engine
 
-- [ ] Create customer records
-- [ ] Submit booking requests
-- [ ] Generate booking references
-- [ ] Calculate booking totals
-- [ ] Implement temporary reservation holds
-- [ ] Implement booking status transitions
+- [x] Create customer records
+- [x] Submit booking requests
+- [x] Generate booking references
+- [x] Calculate booking totals
+- [x] Implement temporary reservation holds
+- [x] Implement booking status transitions
 
 ## Phase 5 — Payment integration
 
 - [ ] Create a PayMongo test account
 - [ ] Configure test API credentials
-- [ ] Implement Hosted Checkout
-- [ ] Create payment records
-- [ ] Configure webhook handling
-- [ ] Implement payment verification
+- [x] Implement Hosted Checkout
+- [x] Create payment records
+- [x] Configure webhook handling
+- [x] Implement payment verification
 - [ ] Test successful, failed, and expired payments
 
 ## Phase 6 — Admin dashboard
 
-- [ ] Implement admin authentication
-- [ ] Build dashboard statistics
-- [ ] Implement room and room-type management
-- [ ] Implement reservation management
-- [ ] Build the booking calendar
-- [ ] Implement check-in and check-out
-- [ ] Add payment and refund management
+- [x] Implement admin authentication
+- [x] Build dashboard statistics
+- [x] Implement room and room-type management
+- [x] Implement reservation management
+- [x] Build the booking calendar
+- [x] Implement check-in and check-out
+- [x] Add payment and refund management
 
 ## Phase 7 — Notifications and reports
 
-- [ ] Booking confirmation emails
-- [ ] Payment receipts
-- [ ] Cancellation notifications
-- [ ] Revenue reports
-- [ ] Occupancy reports
+- [x] Booking confirmation emails
+- [x] Payment receipts
+- [x] Cancellation notifications
+- [x] Revenue reports
+- [x] Occupancy reports
 
 ## Phase 8 — Testing and deployment
 
-- [ ] Unit tests
-- [ ] API integration tests
-- [ ] Booking concurrency tests
-- [ ] Payment webhook tests
-- [ ] Security checks
+- [x] Unit tests
+- [x] API integration tests
+- [ ] Booking concurrency tests (live DB multi-client race test pending)
+- [x] Payment webhook tests
+- [x] Security checks
 - [ ] Production deployment
 - [ ] Database backups and monitoring
 
@@ -96,4 +96,4 @@ Last verified: 2026-12-24 (server tests pass; client and server builds pass; Pri
 - [ ] Email provider choice
 - [x] Image storage choice (local static assets in `client/public/images/` for demo; URL-based `room_type_images` table supports switching to cloud storage later)
 
-**Phase 1 complete.** Next: start Phase 2 with the public read APIs and seed data.
+**Phases 1–7 code complete + Phase 8 unit/API/webhook/security checks in place.** Remaining: live PayMongo test-key verification, live PostgreSQL concurrency stress test, and production hosting/backup setup.
