@@ -97,3 +97,37 @@ export async function createPayMongoCheckout(bookingReference: string): Promise<
 
   return body.checkout;
 }
+
+export interface BookingLookup {
+  id: string;
+  reference: string;
+  status: string;
+  checkIn: string;
+  checkOut: string;
+  nights: number;
+  totalAmount: number;
+  reservationExpiresAt: string | null;
+  roomNumber: string | null;
+  roomType: { id: string; name: string; basePrice: number } | null;
+  customer: { id: string; fullName: string; email: string; phone: string };
+}
+
+export async function fetchBookingByReference(reference: string): Promise<BookingLookup> {
+  const { booking } = await fetchJson<{ booking: BookingLookup }>(
+    `/api/v1/bookings/${encodeURIComponent(reference.trim())}`,
+  );
+  return booking;
+}
+
+export async function cancelBookingByReference(reference: string): Promise<{ status: string }> {
+  const res = await fetch(`/api/v1/bookings/${encodeURIComponent(reference.trim())}/cancel`, {
+    method: "POST",
+  });
+  const body = (await res.json().catch(() => null)) as
+    | { booking?: { status: string }; error?: { message?: string } }
+    | null;
+  if (!res.ok || !body?.booking) {
+    throw new Error(body?.error?.message ?? `Cancellation failed (${res.status})`);
+  }
+  return body.booking;
+}
