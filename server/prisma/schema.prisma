@@ -70,6 +70,7 @@ model Customer {
 model Property {
   id            String     @id @default(uuid()) @db.Uuid
   name          String
+  description   String?    @db.Text
   address       String
   contactNumber String     @map("contact_number")
   email         String
@@ -81,20 +82,35 @@ model Property {
 }
 
 model RoomType {
-  id          String   @id @default(uuid()) @db.Uuid
-  propertyId  String   @map("property_id") @db.Uuid
+  id          String          @id @default(uuid()) @db.Uuid
+  propertyId  String          @map("property_id") @db.Uuid
   name        String
-  description String?  @db.Text
-  basePrice   Decimal  @map("base_price") @db.Decimal(12, 2)
+  description String?         @db.Text
+  basePrice   Decimal         @map("base_price") @db.Decimal(12, 2)
   capacity    Int
-  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
-  property    Property @relation(fields: [propertyId], references: [id], onDelete: Restrict)
+  amenities   String[]        @default([])
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+  property    Property        @relation(fields: [propertyId], references: [id], onDelete: Restrict)
   rooms       Room[]
+  images      RoomTypeImage[]
 
   @@unique([id, propertyId])
   @@index([propertyId])
   @@map("room_types")
+}
+
+model RoomTypeImage {
+  id         String   @id @default(uuid()) @db.Uuid
+  roomTypeId String   @map("room_type_id") @db.Uuid
+  url        String
+  altText    String?  @map("alt_text")
+  sortOrder  Int      @default(0) @map("sort_order")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  roomType   RoomType @relation(fields: [roomTypeId], references: [id], onDelete: Cascade)
+
+  @@index([roomTypeId, sortOrder])
+  @@map("room_type_images")
 }
 
 model Room {
