@@ -1,6 +1,24 @@
 import { Button } from "../../components/common/Button";
+import { GuestDropdown } from "../../components/common/GuestDropdown";
+import { AmenityIcon } from "../../components/common/Icons";
 import { RoomGallery } from "../../components/rooms/RoomGallery";
 import type { RoomType } from "../../types/room";
+
+const AMENITY_NOTES: Record<string, string> = {
+  "Free Wi-Fi": "Dedicated high-speed fiber connection",
+  "Air Conditioning": "Whisper-quiet climate control",
+  "Hot & Cold Shower": "Private bath with fresh essentials",
+  "Work Desk": "Bright desk ready for remote work",
+  "Smart TV": "Streaming-ready HD screen",
+  "Fresh Linens & Towels": "Crisp cotton bedding refreshed daily",
+  "Queen Bed": "Plush hotel-grade mattress & pillows",
+  "Lounge Seating": "Cozy window nook for reading",
+  "Mini Fridge": "Chilled storage for drinks & snacks",
+  "Coffee & Tea Setup": "Electric kettle with local brews",
+  Bathtub: "Deep soaking tub for cool evenings",
+  "Kitchenette & Dining Area": "Private table & light-meal counter",
+  "Extra Bedding Available": "Additional pillows & blankets on request",
+};
 
 interface RoomDetailsPageProps {
   room: RoomType;
@@ -51,8 +69,7 @@ export function RoomDetailsPage({
           </div>
         </div>
         <div className="detail-actions">
-          <Button variant="secondary">Share</Button>
-          <Button variant="secondary">Save</Button>
+          <Button variant="secondary" onClick={onBack}>All Rooms</Button>
         </div>
       </div>
 
@@ -67,9 +84,17 @@ export function RoomDetailsPage({
           <div className="divider" />
           <div>
             <h2>Included Amenities</h2>
-            <ul className="amenities-grid">
+            <ul className="amenities-detail-grid">
               {room.amenities.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item} className="amenity-detail-card">
+                  <span className="amenity-icon-box" aria-hidden="true">
+                    <AmenityIcon name={item} size={18} />
+                  </span>
+                  <div>
+                    <strong>{item}</strong>
+                    {AMENITY_NOTES[item] && <span>{AMENITY_NOTES[item]}</span>}
+                  </div>
+                </li>
               ))}
             </ul>
           </div>
@@ -94,23 +119,17 @@ export function RoomDetailsPage({
           <div className="booking-inputs">
             <div className="booking-date-row">
               <div className="booking-input-cell">
-                <label htmlFor="detail-in">CHECK-IN</label>
+                <label htmlFor="detail-in">Check-in</label>
                 <input id="detail-in" type="date" value={checkIn} onChange={(e) => onCheckInChange(e.target.value)} />
               </div>
               <div className="booking-input-cell">
-                <label htmlFor="detail-out">CHECK-OUT</label>
+                <label htmlFor="detail-out">Check-out</label>
                 <input id="detail-out" type="date" value={checkOut} min={checkIn} onChange={(e) => onCheckOutChange(e.target.value)} />
               </div>
             </div>
-            <div className="booking-input-cell">
-              <label htmlFor="detail-guests">GUESTS</label>
-              <select id="detail-guests" value={guests} onChange={(e) => onGuestsChange(Number(e.target.value))}>
-                <option value={1}>1 Guest</option>
-                <option value={2}>2 Guests</option>
-                <option value={3}>3 Guests</option>
-                <option value={4}>4 Guests</option>
-                <option value={6}>6 Guests</option>
-              </select>
+            <div className="booking-input-cell booking-input-guests">
+              <span className="booking-cell-label">Guests</span>
+              <GuestDropdown value={guests} onChange={onGuestsChange} align="right" />
             </div>
           </div>
 
