@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { HoldCountdownBanner } from "../../components/booking/HoldCountdownBanner";
 import { Button } from "../../components/common/Button";
-import { StayEaseMark } from "../../components/common/Icons";
+import { House } from "lucide-react";
 import {
   createBooking,
   createPayMongoCheckout,
@@ -80,7 +80,7 @@ export function CheckoutPage({
             }}
           >
             <span className="brand-mark" aria-hidden="true">
-              <StayEaseMark size={20} />
+              <House size={20} />
             </span>
             <span>StayEase</span>
           </a>

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Button } from "./Button";
-import { StayEaseMark } from "./Icons";
+import { House } from "lucide-react";
 
 interface LayoutProps {
   children: ReactNode;
@@ -39,7 +39,7 @@ export function Layout({
             }}
           >
             <span className="brand-mark" aria-hidden="true">
-              <StayEaseMark size={20} />
+              <House size={20} />
             </span>
             <span>StayEase</span>
           </a>
@@ -56,7 +56,7 @@ export function Layout({
               Amenities
             </a>
             <a href="#location" onClick={(e) => handleSection(e, "location")}>
-              Location
+              Contact
             </a>
             <a
               href="#my-booking"

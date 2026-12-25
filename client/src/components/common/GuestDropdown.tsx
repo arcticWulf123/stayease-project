@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDownIcon } from "./Icons";
+import { ChevronDown } from "lucide-react";
 
 const GUEST_OPTIONS = [
   { value: 1, label: "1 Guest", hint: "Solo stay" },
@@ -48,7 +48,7 @@ export function GuestDropdown({ value, onChange, align = "left" }: GuestDropdown
         onClick={() => setOpen((o) => !o)}
       >
         <span>{current.label}</span>
-        <ChevronDownIcon className={`guest-chevron ${open ? "is-open" : ""}`} />
+        <ChevronDown size={15} aria-hidden="true" className={`guest-chevron ${open ? "is-open" : ""}`} />
       </button>
 
       {open && (
