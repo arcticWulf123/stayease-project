@@ -76,7 +76,7 @@ export function HomePage({
 }: HomePageProps) {
   return (
     <>
-      <section className="container hero-section">
+      <section id="top" className="container home-section hero-section">
         <div className="hero-banner">
           <img className="hero-bg" src="/images/property-hero.jpg" alt={property?.name ?? "StayEase"} />
           <div className="hero-scrim" />
@@ -95,7 +95,7 @@ export function HomePage({
               className="search-bar"
               onSubmit={(e) => {
                 e.preventDefault();
-                document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth" });
+                document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth", block: "start" });
               }}
             >
               <div className="search-field">
@@ -133,7 +133,7 @@ export function HomePage({
         </div>
       </section>
 
-      <section id="rooms" className="container rooms-section">
+      <section id="rooms" className="container home-section rooms-section">
         <div className="section-header">
           <div>
             <h2 className="section-title">Choose your room</h2>
@@ -162,7 +162,7 @@ export function HomePage({
         )}
       </section>
 
-      <section id="amenities" className="amenities-band" aria-label="Property amenities and stay highlights">
+      <section id="amenities" className="home-section amenities-band" aria-label="Property amenities and stay highlights">
         <div className="container amenities-band-inner">
           <div className="section-header">
             <div>
@@ -204,7 +204,7 @@ export function HomePage({
         </div>
       </section>
 
-      <section id="location" className="container location-section" aria-label="Location and contact">
+      <section id="location" className="container home-section location-section" aria-label="Location and contact">
         <div className="location-card">
           <div>
             <h2 className="section-title" style={{ fontSize: 26, marginBottom: 8 }}>

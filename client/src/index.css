@@ -1,4 +1,5 @@
 :root {
+  --navbar-h: 78px;
   --bg-canvas: #f6f4ef;
   --bg-surface: #fffdf9;
   --bg-subtle: #efeae0;
@@ -156,7 +157,7 @@ a {
   align-items: center;
   justify-content: space-between;
   gap: 24px;
-  height: 78px;
+  height: var(--navbar-h);
 }
 
 .brand-logo {
@@ -320,21 +321,31 @@ a {
   color: var(--brand-primary);
 }
 
+/* Full-Viewport Homepage Sections */
+.home-section {
+  min-height: calc(100svh - var(--navbar-h));
+  scroll-margin-top: var(--navbar-h);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 /* Screen 1: Hero & Floating Pill Search Bar */
 .hero-section {
-  padding: 28px 0 44px;
+  padding: 24px 24px 28px;
 }
 
 .hero-banner {
   position: relative;
-  min-height: 490px;
+  flex: 1;
+  min-height: min(680px, calc(100svh - var(--navbar-h) - 52px));
   border-radius: var(--radius-xl);
   overflow: visible;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 64px 32px 54px;
+  padding: 56px 32px 48px;
   text-align: center;
   color: var(--text-inverse);
   background: #142a26;
@@ -460,7 +471,7 @@ a {
 
 /* Room Listings Section */
 .rooms-section {
-  padding: 8px 0 64px;
+  padding: 40px 24px;
 }
 
 .section-header {
@@ -610,7 +621,7 @@ a {
   background: var(--bg-band);
   border-top: 1px solid var(--border-default);
   border-bottom: 1px solid var(--border-default);
-  padding: 64px 0;
+  padding: 48px 0;
 }
 
 .amenities-band-inner {
@@ -702,7 +713,7 @@ a {
 
 /* Location Card */
 .location-section {
-  padding: 56px 24px 64px;
+  padding: 48px 24px;
 }
 
 .location-card {

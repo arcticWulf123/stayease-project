@@ -52,7 +52,7 @@ export default function App() {
   function navigateToSection(sectionId: "rooms" | "amenities" | "location") {
     setView("home");
     requestAnimationFrame(() => {
-      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 
