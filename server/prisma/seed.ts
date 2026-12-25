@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
-import { PrismaClient, RoomStatus } from '../src/generated/prisma/client.js';
+import { AdminRole, PrismaClient, RoomStatus } from '../src/generated/prisma/client.js';
+import { hashPassword } from '../src/modules/auth/auth.service.js';
 
 const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) {
@@ -232,6 +233,16 @@ async function main() {
       });
     }
   }
+
+  await prisma.admin.upsert({
+    where: { email: 'admin@stayease.ph' },
+    update: {},
+    create: {
+      email: 'admin@stayease.ph',
+      passwordHash: hashPassword('StayEaseAdmin123!'),
+      role: AdminRole.OWNER,
+    },
+  });
 
   const [propertyCount, roomTypeCount, roomCount, imageCount] = await Promise.all([
     prisma.property.count(),
