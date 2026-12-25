@@ -94,6 +94,6 @@ Last verified: 2026-12-24 (server tests pass; client and server builds pass; Pri
 - [ ] Hold duration and behavior on expiry
 - [ ] Whether admin approval is needed before payment
 - [ ] Email provider choice
-- [ ] Image storage choice
+- [x] Image storage choice (local static assets in `client/public/images/` for demo; URL-based `room_type_images` table supports switching to cloud storage later)
 
 **Phase 1 complete.** Next: start Phase 2 with the public read APIs and seed data.

@@ -20,4 +20,4 @@ Derived from PLAN.md sections 2, 9, 14.
 - [ ] Hold duration and behavior on expiry
 - [ ] Whether admin approval is needed before payment or only for special cases
 - [ ] Email provider choice
-- [ ] Image storage choice (Cloudinary or other object storage)
+- [x] Image storage choice (local static assets in `client/public/images/` for demo; URL-based `room_type_images` table supports switching to Cloudinary/object storage later)

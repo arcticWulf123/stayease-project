@@ -9,7 +9,8 @@ Single source of truth for the database schema. Prisma schema will live in `serv
 | `admins` | Administrator accounts |
 | `customers` | Guest information |
 | `properties` | Accommodation business |
-| `room_types` | Room categories (Standard, Family, ...) |
+| `room_types` | Room categories (Standard, Family, ...), pricing, capacity, and amenities |
+| `room_type_images` | Ordered image URLs and alt text for room type galleries |
 | `rooms` | Individual physical room units |
 | `bookings` | Reservations and temporary holds |
 | `booking_rooms` | Rooms assigned to a booking, with price snapshot |
