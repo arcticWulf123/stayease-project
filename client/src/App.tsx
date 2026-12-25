@@ -3,6 +3,7 @@ import { Layout } from "./components/common/Layout";
 import { AdminDashboardPage } from "./pages/admin/AdminDashboardPage";
 import { CheckoutPage } from "./pages/public/CheckoutPage";
 import { HomePage } from "./pages/public/HomePage";
+import { MyBookingPage } from "./pages/public/MyBookingPage";
 import { RoomDetailsPage } from "./pages/public/RoomDetailsPage";
 import { fetchAvailability, fetchProperty } from "./services/public-api";
 import type { Property, RoomType } from "./types/room";
@@ -15,7 +16,7 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
 
   const [selectedRoomId, setSelectedRoomId] = useState<string | null>(null);
-  const [view, setView] = useState<"home" | "detail" | "checkout" | "admin">("home");
+  const [view, setView] = useState<"home" | "detail" | "checkout" | "my-booking" | "admin">("home");
   const [checkIn, setCheckIn] = useState("2026-12-28");
   const [checkOut, setCheckOut] = useState("2026-12-31");
   const [guests, setGuests] = useState(2);
@@ -48,6 +49,13 @@ export default function App() {
     return () => controller.abort();
   }, [checkIn, checkOut, guests]);
 
+  function navigateToSection(sectionId: "rooms" | "amenities" | "location") {
+    setView("home");
+    requestAnimationFrame(() => {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+
   const selectedRoom = rooms.find((r) => r.id === selectedRoomId) ?? null;
 
   if (view === "admin") {
@@ -69,8 +77,16 @@ export default function App() {
   }
 
   return (
-    <Layout onLogoClick={() => setView("home")} onAdminClick={() => setView("admin")}>
-      {view === "detail" && selectedRoom ? (
+    <Layout
+      activeNav={view === "my-booking" ? "my-booking" : "rooms"}
+      onLogoClick={() => setView("home")}
+      onNavigateSection={navigateToSection}
+      onMyBookingClick={() => setView("my-booking")}
+      onAdminClick={() => setView("admin")}
+    >
+      {view === "my-booking" ? (
+        <MyBookingPage />
+      ) : view === "detail" && selectedRoom ? (
         <RoomDetailsPage
           room={selectedRoom}
           checkIn={checkIn}
