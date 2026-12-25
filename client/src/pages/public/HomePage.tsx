@@ -1,36 +1,41 @@
 import { Button } from "../../components/common/Button";
 import { GuestDropdown } from "../../components/common/GuestDropdown";
+import { AmenityIcon } from "../../components/common/Icons";
 import {
-  AmenityIcon,
-  CalendarIcon,
-  FlexibleCancelIcon,
-  GuestsIcon,
-  InstantRoomIcon,
-  KeyHoldIcon,
-  PinIcon,
-  ShieldPayIcon,
-} from "../../components/common/Icons";
+  ArrowUpRight,
+  CalendarCheck,
+  CalendarDays,
+  Clock,
+  Mail,
+  MapPin,
+  Navigation,
+  Phone,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 import { RoomCard } from "../../components/rooms/RoomCard";
 import type { Property, RoomType } from "../../types/room";
 
 const HIGHLIGHTS = [
   {
-    icon: InstantRoomIcon,
+    icon: CalendarCheck,
     title: "Real-Time Room Inventory",
     desc: "Live availability checked against confirmed stays and holds.",
   },
   {
-    icon: KeyHoldIcon,
+    icon: Clock,
     title: "15-Minute Room Hold",
     desc: "Your selected room stays reserved while you complete payment.",
   },
   {
-    icon: ShieldPayIcon,
+    icon: ShieldCheck,
     title: "PayMongo Checkout",
     desc: "Pay via GCash, Maya, Visa, Mastercard, or online banking.",
   },
   {
-    icon: FlexibleCancelIcon,
+    icon: RotateCcw,
     title: "Flexible Cancellation",
     desc: "Full refund when cancelled at least 7 days before check-in.",
   },
@@ -74,63 +79,66 @@ export function HomePage({
   onGuestsChange,
   onSelectRoom,
 }: HomePageProps) {
+  const propertyName = property?.name ?? "StayEase Transient House";
+  const address = property?.address ?? "42 Pinewood Lane, Upper Session Road, Baguio City, Benguet 2600";
+  const phone = property?.contactNumber ?? "+63 917 555 0142";
+  const email = property?.email ?? "hello@stayease.ph";
+  const mapQuery = encodeURIComponent(address);
+
   return (
     <>
-      <section id="top" className="container home-section hero-section">
-        <div className="hero-banner">
-          <img className="hero-bg" src="/images/property-hero.jpg" alt={property?.name ?? "StayEase"} />
-          <div className="hero-scrim" />
-          <div className="hero-content">
-            <span className="location-pill">
-              <PinIcon size={14} />
-              <span>{property?.address ?? "Upper Session Road · Baguio City"}</span>
-            </span>
-            <h1 className="hero-title">{property?.name ?? "Find your calm in the pines."}</h1>
-            <p className="hero-subtitle">
-              {property?.description ??
-                "Warm, modern transient rooms with real-time availability and instant PayMongo checkout."}
-            </p>
+      <section id="top" className="home-section hero-pano" aria-labelledby="hero-title">
+        <h1 id="hero-title" className="hero-pano-title">
+          Book a calm room in Baguio City
+        </h1>
+        <p className="hero-pano-context">
+          Pick your dates, see which rooms are free right now, and pay online with GCash, Maya or card.
+        </p>
+        <p className="hero-pano-place">
+          <MapPin size={18} aria-hidden="true" />
+          <span>{address}</span>
+        </p>
 
-            <form
-              className="search-bar"
-              onSubmit={(e) => {
-                e.preventDefault();
-                document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth", block: "start" });
-              }}
-            >
-              <div className="search-field">
-                <span className="search-icon-circle" aria-hidden="true">
-                  <CalendarIcon size={16} />
-                </span>
-                <div>
-                  <label htmlFor="hero-in">Check-in</label>
-                  <input id="hero-in" type="date" value={checkIn} onChange={(e) => onCheckInChange(e.target.value)} />
-                </div>
-              </div>
-              <div className="search-divider" />
-              <div className="search-field">
-                <span className="search-icon-circle" aria-hidden="true">
-                  <CalendarIcon size={16} />
-                </span>
-                <div>
-                  <label htmlFor="hero-out">Check-out</label>
-                  <input id="hero-out" type="date" value={checkOut} min={checkIn} onChange={(e) => onCheckOutChange(e.target.value)} />
-                </div>
-              </div>
-              <div className="search-divider" />
-              <div className="search-field search-field-guests">
-                <span className="search-icon-circle" aria-hidden="true">
-                  <GuestsIcon size={16} />
-                </span>
-                <div>
-                  <span className="search-field-label">Guests</span>
-                  <GuestDropdown value={guests} onChange={onGuestsChange} />
-                </div>
-              </div>
-              <Button type="submit" className="btn-pill">Check Availability</Button>
-            </form>
+        <figure className="hero-pano-work">
+          <img src="/images/property-hero.jpg" alt={`${propertyName} at dusk, with its lit arched terrace and balconies`} />
+        </figure>
+
+        <p className="hero-pano-credit">Photo: Gonzalo Facello on Unsplash</p>
+
+        <form
+          className="hero-pano-action booking-bar"
+          aria-label="Check room availability"
+          onSubmit={(e) => {
+            e.preventDefault();
+            document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}
+        >
+          <div className="booking-field">
+            <CalendarDays size={20} aria-hidden="true" />
+            <div>
+              <label htmlFor="hero-in">Check-in</label>
+              <input id="hero-in" type="date" value={checkIn} onChange={(e) => onCheckInChange(e.target.value)} />
+            </div>
           </div>
-        </div>
+          <div className="booking-field">
+            <CalendarDays size={20} aria-hidden="true" />
+            <div>
+              <label htmlFor="hero-out">Check-out</label>
+              <input id="hero-out" type="date" value={checkOut} min={checkIn} onChange={(e) => onCheckOutChange(e.target.value)} />
+            </div>
+          </div>
+          <div className="booking-field">
+            <Users size={20} aria-hidden="true" />
+            <div>
+              <span className="booking-label">Guests</span>
+              <GuestDropdown value={guests} onChange={onGuestsChange} align="right" />
+            </div>
+          </div>
+          <Button type="submit" className="btn-pill hero-submit">
+            <Search size={18} aria-hidden="true" />
+            <span>Check availability</span>
+          </Button>
+        </form>
       </section>
 
       <section id="rooms" className="container home-section rooms-section">
@@ -162,65 +170,115 @@ export function HomePage({
         )}
       </section>
 
-      <section id="amenities" className="home-section amenities-band" aria-label="Property amenities and stay highlights">
-        <div className="container amenities-band-inner">
-          <div className="section-header">
-            <div>
-              <h2 className="section-title">Crafted for effortless stays</h2>
-              <p className="section-lead">Every room is stocked with warm essentials and backed by transparent booking.</p>
-            </div>
+      <section id="amenities" className="home-section amenities-band" aria-labelledby="amenities-title">
+        <div className="container amenities-layout">
+          <div className="amenities-intro">
+            <h2 id="amenities-title" className="section-title">What comes with every stay</h2>
+            <p className="section-lead">
+              Every room is stocked with warm essentials, backed by live room availability and clear booking terms.
+            </p>
+
+            <ul className="booking-guarantees">
+              {HIGHLIGHTS.map((h) => {
+                const Icon = h.icon;
+                return (
+                  <li key={h.title} className="guarantee-row">
+                    <Icon size={20} className="guarantee-icon" aria-hidden="true" />
+                    <div>
+                      <h3>{h.title}</h3>
+                      <p>{h.desc}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
-          <div className="signature-amenities-grid">
+          <div className="amenities-board" aria-label="In-room amenities">
             {SIGNATURE_AMENITIES.map((item) => (
-              <div key={item.name} className="amenity-showcase-card">
-                <span className="amenity-icon-box" aria-hidden="true">
-                  <AmenityIcon name={item.name} size={19} />
+              <div key={item.name} className="amenity-cell">
+                <span className="amenity-cell-icon" aria-hidden="true">
+                  <AmenityIcon name={item.name} size={22} />
                 </span>
-                <div>
-                  <h3>{item.name}</h3>
-                  <p>{item.note}</p>
-                </div>
+                <h3>{item.name}</h3>
+                <p>{item.note}</p>
               </div>
             ))}
-          </div>
-
-          <div className="highlights-grid">
-            {HIGHLIGHTS.map((h) => {
-              const Icon = h.icon;
-              return (
-                <div key={h.title} className="highlight-card">
-                  <span className="highlight-icon" aria-hidden="true">
-                    <Icon size={18} />
-                  </span>
-                  <div>
-                    <h3>{h.title}</h3>
-                    <p>{h.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
           </div>
         </div>
       </section>
 
-      <section id="location" className="container home-section location-section" aria-label="Location and contact">
-        <div className="location-card">
+      <section id="location" className="container home-section contact-section" aria-labelledby="contact-title">
+        <div className="section-header">
           <div>
-            <h2 className="section-title" style={{ fontSize: 26, marginBottom: 8 }}>
-              {property?.name ?? "StayEase Transient House"}
-            </h2>
-            <p className="location-address">
-              <PinIcon size={16} />
-              <span>{property?.address ?? "42 Pinewood Lane, Upper Session Road, Baguio City, Benguet 2600"}</span>
+            <h2 id="contact-title" className="section-title">Visit or contact us</h2>
+            <p className="section-lead">
+              Our front desk can help with bookings, directions, and special requests before you arrive.
             </p>
           </div>
-          <div className="location-contact">
-            <span>Front Desk</span>
-            <strong>{property?.contactNumber ?? "+63 917 555 0142"}</strong>
-            <a href={`mailto:${property?.email ?? "hello@stayease.ph"}`}>
-              {property?.email ?? "hello@stayease.ph"}
-            </a>
+        </div>
+
+        <div className="contact-grid">
+          <div className="contact-panel">
+            <div>
+              <h3 className="contact-name">{propertyName}</h3>
+              <p className="contact-address">
+                <MapPin size={18} aria-hidden="true" />
+                <span>{address}</span>
+              </p>
+            </div>
+
+            <div className="contact-methods">
+              <a className="contact-method" href={`tel:${phone.replace(/\s+/g, "")}`}>
+                <span className="contact-method-icon" aria-hidden="true">
+                  <Phone size={20} />
+                </span>
+                <span className="contact-method-text">
+                  <span>Call the front desk</span>
+                  <strong>{phone}</strong>
+                </span>
+              </a>
+              <a className="contact-method" href={`mailto:${email}`}>
+                <span className="contact-method-icon" aria-hidden="true">
+                  <Mail size={20} />
+                </span>
+                <span className="contact-method-text">
+                  <span>Send us an email</span>
+                  <strong>{email}</strong>
+                </span>
+              </a>
+              <a
+                className="contact-method"
+                href={`https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="contact-method-icon" aria-hidden="true">
+                  <Navigation size={20} />
+                </span>
+                <span className="contact-method-text">
+                  <span>Get directions</span>
+                  <strong>Open in Google Maps</strong>
+                </span>
+                <ArrowUpRight className="contact-method-arrow" size={18} aria-hidden="true" />
+              </a>
+            </div>
+
+            <Button
+              className="btn-pill contact-cta"
+              onClick={() => document.getElementById("rooms")?.scrollIntoView({ behavior: "smooth", block: "start" })}
+            >
+              Check room availability
+            </Button>
+          </div>
+
+          <div className="contact-map">
+            <iframe
+              title={`Map showing ${propertyName}`}
+              src={`https://www.google.com/maps?q=${mapQuery}&output=embed`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
         </div>
       </section>
