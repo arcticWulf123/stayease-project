@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
+import { BrandLogo } from "./BrandLogo";
 import { Button } from "./Button";
-import { House } from "lucide-react";
 
 interface LayoutProps {
   children: ReactNode;
@@ -38,10 +38,7 @@ export function Layout({
               onLogoClick();
             }}
           >
-            <span className="brand-mark" aria-hidden="true">
-              <House size={20} />
-            </span>
-            <span>StayEase</span>
+            <BrandLogo />
           </a>
 
           <nav className="nav-links" aria-label="Primary">

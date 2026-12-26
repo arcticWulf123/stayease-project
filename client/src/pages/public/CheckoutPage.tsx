@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { HoldCountdownBanner } from "../../components/booking/HoldCountdownBanner";
+import { BrandLogo } from "../../components/common/BrandLogo";
 import { Button } from "../../components/common/Button";
-import { House } from "lucide-react";
 import {
   createBooking,
   createPayMongoCheckout,
@@ -79,10 +79,7 @@ export function CheckoutPage({
               onLogoClick();
             }}
           >
-            <span className="brand-mark" aria-hidden="true">
-              <House size={20} />
-            </span>
-            <span>StayEase</span>
+            <BrandLogo />
           </a>
 
           <ol className="stepper" aria-label="Checkout progress">

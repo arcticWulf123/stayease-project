@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
+import { BrandLogo } from "../../components/common/BrandLogo";
 import { Button } from "../../components/common/Button";
 import {
   adminApi,
@@ -127,8 +128,7 @@ export function AdminDashboardPage({ onExit }: AdminDashboardPageProps) {
       <header className="navbar">
         <div className="container navbar-inner">
           <div className="brand-logo">
-            <span className="brand-mark" aria-hidden="true">S</span>
-            <span>StayEase Admin</span>
+            <BrandLogo label="StayEase Admin" />
             <span className="badge">{admin.role}</span>
           </div>
 
