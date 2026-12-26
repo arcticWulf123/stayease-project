@@ -339,23 +339,23 @@ a {
   justify-content: center;
 }
 
-/* Screen 1: Hero - panorama layout in the site palette */
+/* Screen 1: Hero — full-bleed darkened property backdrop with anchored booking bar */
 .hero-pano {
+  position: relative;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: 3fr 1.5fr 2.5fr;
-  grid-template-rows: auto auto minmax(15rem, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr auto;
   grid-template-areas:
-    "title title place"
-    "context context place"
-    "work work work"
-    "credit action action";
-  column-gap: clamp(1rem, 2vw, 2.5rem);
-  row-gap: clamp(0.85rem, 1.6vw, 1.5rem);
+    "copy"
+    "action";
+  row-gap: clamp(2rem, 3.6vw, 3rem);
+  align-items: end;
   justify-content: stretch;
-  padding-block: clamp(1.5rem, 3.2vw, 3rem);
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 3.5vw, 3rem);
   padding-inline: max(24px, calc((100% - 1280px) / 2 + 24px));
-  background: var(--bg-canvas);
-  color: var(--text-primary);
+  background: #102420;
+  color: var(--text-inverse);
 }
 
 .hero-pano > * {
@@ -363,50 +363,58 @@ a {
   min-width: 0;
 }
 
+.hero-pano-copy {
+  grid-area: copy;
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 1.8vw, 1.4rem);
+  max-width: 660px;
+}
+
 .hero-pano-title {
-  grid-area: title;
-  font-size: clamp(2.2rem, 4.8vw, 4.75rem);
-  line-height: 1.04;
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 4.6rem);
+  line-height: 1.03;
   text-wrap: balance;
-  color: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 .hero-pano-context {
-  grid-area: context;
-  align-self: start;
-  max-width: 46ch;
-  font-size: clamp(1.02rem, 1.2vw, 1.2rem);
-  line-height: 1.5;
-  color: var(--text-secondary);
+  margin: 0;
+  max-width: 44ch;
+  font-size: clamp(1.04rem, 1.2vw, 1.2rem);
+  line-height: 1.55;
+  color: rgba(255, 253, 249, 0.88);
 }
 
 .hero-pano-place {
-  grid-area: place;
-  align-self: start;
-  justify-self: end;
+  margin: 4px 0 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 253, 249, 0.24);
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  max-width: 30ch;
-  padding-top: 0.6em;
+  gap: 9px;
+  max-width: 42ch;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--text-secondary);
+  color: rgba(255, 253, 249, 0.84);
 }
 
 .hero-pano-place svg {
   flex-shrink: 0;
-  margin-top: 1px;
-  color: var(--brand-primary);
+  margin-top: 2px;
+  color: #e6c69c;
 }
 
 .hero-pano-work {
-  grid-area: work;
-  position: relative;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
-  border-radius: var(--radius-xl);
-  background: var(--bg-subtle);
-  box-shadow: var(--shadow-md);
+  background: #102420;
 }
 
 .hero-pano-work img {
@@ -415,19 +423,26 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 60% 46%;
+  object-position: 62% 46%;
 }
 
-.hero-pano-credit {
-  grid-area: credit;
-  align-self: center;
-  font-size: 12px;
-  color: var(--text-secondary);
+.hero-pano-work::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    rgba(14, 34, 30, 0.78) 0%,
+    rgba(14, 34, 30, 0.56) 52%,
+    rgba(14, 34, 30, 0.4) 100%
+  );
 }
 
 .hero-pano-action {
   grid-area: action;
-  justify-self: end;
+  position: relative;
+  z-index: 1;
+  width: 100%;
 }
 
 /* Booking bar */
@@ -436,13 +451,15 @@ a {
   align-items: stretch;
   gap: 4px;
   padding: 6px;
-  border: 1px solid var(--border-default);
+  border: 1px solid rgba(255, 253, 249, 0.2);
   border-radius: var(--radius-pill);
   background: var(--bg-surface);
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-lg);
 }
 
 .booking-field {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -489,6 +506,7 @@ a {
 }
 
 .booking-field input {
+  width: 100%;
   border: none;
   background: transparent;
   padding: 0;
@@ -500,35 +518,8 @@ a {
 
 .hero-submit {
   margin-left: 4px;
-  padding-inline: 24px;
+  padding-inline: 28px;
   white-space: nowrap;
-}
-
-@media (max-width: 1024px) {
-  .hero-pano {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "title"
-      "context"
-      "place"
-      "work"
-      "action"
-      "credit";
-  }
-
-  .hero-pano-place {
-    justify-self: start;
-    padding-top: 0;
-    max-width: none;
-  }
-
-  .hero-pano-action {
-    justify-self: stretch;
-  }
-
-  .booking-field {
-    flex: 1;
-  }
 }
 
 @media (max-width: 900px) {
@@ -573,21 +564,24 @@ a {
 @media (max-width: 760px) {
   .hero-pano {
     min-height: auto;
-    grid-template-rows: auto;
+    grid-template-rows: auto auto;
+    padding-block: 44px 32px;
   }
 
   .hero-pano-title {
-    font-size: clamp(2rem, 10vw, 3rem);
-  }
-
-  .hero-pano-work {
-    min-height: 44svh;
+    font-size: clamp(2.1rem, 10vw, 3rem);
   }
 }
 
-/* Room Listings Section */
+/* Room Listings Section — Alabaster Lookbook (Featured Lead + 2-up Pair) */
+.rooms-band {
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-default);
+  border-bottom: 1px solid var(--border-default);
+}
+
 .rooms-section {
-  padding: 40px 24px;
+  padding: 56px 24px 68px;
 }
 
 .section-header {
@@ -596,17 +590,17 @@ a {
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 26px;
+  margin-bottom: 30px;
 }
 
 .section-title {
   margin: 0;
-  font-size: 32px;
-  line-height: 1.18;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.12;
 }
 
 .section-lead {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 15px;
   color: var(--text-secondary);
 }
@@ -615,16 +609,16 @@ a {
   padding: 8px 15px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-default);
-  background: var(--bg-surface);
+  background: var(--bg-canvas);
   font-size: 13px;
   font-weight: 500;
   color: var(--text-secondary);
 }
 
-/* Room Cards & Grid */
+/* Room Cards & Asymmetric Grid */
 .room-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -632,13 +626,40 @@ a {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--bg-surface);
+  background: var(--bg-canvas);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  box-shadow: var(--shadow-sm);
   cursor: pointer;
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.room-card:first-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+}
+
+.room-card:first-child .room-card-media {
+  aspect-ratio: auto;
+  min-height: 340px;
+}
+
+.room-card:first-child .room-card-body {
+  padding: clamp(24px, 3vw, 38px);
+  gap: 12px;
+}
+
+.room-card:first-child .room-card-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(24px, 2.4vw, 30px);
+  line-height: 1.18;
+}
+
+.room-card:first-child .room-card-desc {
+  -webkit-line-clamp: 4;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 .room-card:hover {
@@ -648,8 +669,9 @@ a {
 }
 
 .room-card:hover .room-card-action {
-  background: var(--bg-subtle);
-  border-color: var(--border-strong);
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: var(--text-inverse);
 }
 
 .room-card:has(.room-card-action:focus-visible) {
@@ -754,18 +776,25 @@ a {
   color: var(--text-primary);
 }
 
-/* Signature Amenities & Highlights Band */
+/* Signature Amenities & Highlights Band — Deep Highland Pine Sanctuary */
 .amenities-band {
-  background: var(--bg-band);
-  border-top: 1px solid var(--border-default);
-  border-bottom: 1px solid var(--border-default);
-  padding: 64px 0;
+  background: var(--brand-primary);
+  color: var(--text-inverse);
+  padding: 76px 0;
+}
+
+.amenities-band .section-title {
+  color: var(--text-inverse);
+}
+
+.amenities-band .section-lead {
+  color: rgba(255, 253, 249, 0.78);
 }
 
 .amenities-layout {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(32px, 5vw, 64px);
+  gap: clamp(36px, 5vw, 72px);
   align-items: start;
 }
 
@@ -778,7 +807,7 @@ a {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--border-strong);
+  border-top: 1px solid rgba(255, 253, 249, 0.22);
 }
 
 .guarantee-row {
@@ -786,7 +815,7 @@ a {
   align-items: flex-start;
   gap: 14px;
   padding: 18px 0;
-  border-bottom: 1px solid var(--border-default);
+  border-bottom: 1px solid rgba(255, 253, 249, 0.14);
 }
 
 .guarantee-icon {
@@ -795,28 +824,29 @@ a {
   color: var(--brand-primary);
 }
 
+.amenities-band .guarantee-icon {
+  color: #e6c69c;
+}
+
 .guarantee-row h3 {
   margin: 0 0 3px;
   font-size: 15px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 .guarantee-row p {
   margin: 0;
   font-size: 14px;
   line-height: 1.5;
-  color: var(--text-secondary);
+  color: rgba(255, 253, 249, 0.76);
 }
 
 .amenities-board {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  background: var(--bg-surface);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
+  border-top: 1px solid rgba(255, 253, 249, 0.22);
+  border-bottom: 1px solid rgba(255, 253, 249, 0.22);
 }
 
 .amenity-cell {
@@ -824,8 +854,8 @@ a {
   flex-direction: column;
   gap: 8px;
   padding: 32px 28px;
-  border-right: 1px solid var(--border-default);
-  border-bottom: 1px solid var(--border-default);
+  border-right: 1px solid rgba(255, 253, 249, 0.14);
+  border-bottom: 1px solid rgba(255, 253, 249, 0.14);
 }
 
 .amenity-cell:nth-child(2n) {
@@ -837,22 +867,22 @@ a {
 }
 
 .amenity-cell-icon {
-  color: var(--brand-primary);
+  color: #e6c69c;
   margin-bottom: 6px;
 }
 
 .amenity-cell h3 {
   margin: 0;
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text-inverse);
 }
 
 .amenity-cell p {
   margin: 0;
   font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-secondary);
+  line-height: 1.55;
+  color: rgba(255, 253, 249, 0.76);
 }
 
 .amenity-detail-card {
@@ -877,17 +907,17 @@ a {
   flex-shrink: 0;
 }
 
-/* Contact Section */
+/* Contact Section — Map-Led Architectural Spread */
 .contact-section {
-  padding: 56px 24px;
-  gap: 28px;
+  padding: 64px 24px 76px;
+  gap: 32px;
 }
 
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 20px;
-  min-height: min(560px, calc(100svh - var(--navbar-h) - 220px));
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  min-height: min(540px, calc(100svh - var(--navbar-h) - 220px));
 }
 
 .contact-panel {
@@ -895,18 +925,21 @@ a {
   flex-direction: column;
   justify-content: space-between;
   gap: 28px;
-  padding: 40px;
-  background: var(--brand-primary);
-  color: var(--text-inverse);
+  padding: 36px;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .contact-name {
-  margin: 0 0 12px;
-  font-size: 30px;
+  margin: 0 0 10px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 28px;
   font-weight: 600;
   line-height: 1.2;
+  color: var(--text-primary);
 }
 
 .contact-address {
@@ -914,52 +947,53 @@ a {
   align-items: flex-start;
   gap: 10px;
   margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-  color: rgba(255, 253, 249, 0.86);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-secondary);
 }
 
 .contact-address svg {
   flex-shrink: 0;
   margin-top: 3px;
+  color: var(--accent-cedar);
 }
 
 .contact-methods {
   display: grid;
-  gap: 12px;
+  border-top: 1px solid var(--border-strong);
 }
 
 .contact-method {
   display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 16px 18px;
-  border-radius: var(--radius-lg);
-  background: rgba(255, 253, 249, 0.08);
-  border: 1px solid rgba(255, 253, 249, 0.16);
-  color: var(--text-inverse);
+  gap: 14px;
+  padding: 16px 4px;
+  border-bottom: 1px solid var(--border-default);
+  color: var(--text-primary);
   text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease;
+  transition: color 0.16s ease, padding-left 0.16s ease;
 }
 
 .contact-method:hover {
-  background: rgba(255, 253, 249, 0.14);
-  border-color: rgba(255, 253, 249, 0.32);
+  color: var(--brand-primary);
+  padding-left: 8px;
 }
 
 .contact-method:focus-visible {
-  outline: 2px solid var(--text-inverse);
+  outline: 2px solid var(--brand-primary);
   outline-offset: 2px;
+  border-radius: 8px;
 }
 
 .contact-method-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  background: var(--bg-surface);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-default);
   color: var(--brand-primary);
 }
 
@@ -967,30 +1001,28 @@ a {
   display: grid;
   gap: 2px;
   min-width: 0;
-  font-size: 13px;
-  color: rgba(255, 253, 249, 0.78);
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .contact-method-text strong {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
-  color: var(--text-inverse);
+  color: var(--text-primary);
   overflow-wrap: anywhere;
+}
+
+.contact-method:hover .contact-method-text strong {
+  color: var(--brand-primary);
 }
 
 .contact-method-arrow {
   margin-left: auto;
-  opacity: 0.7;
+  color: var(--text-muted);
 }
 
 .btn.contact-cta {
   align-self: flex-start;
-  background: var(--bg-surface);
-  color: var(--brand-primary);
-}
-
-.btn.contact-cta:hover {
-  background: var(--brand-soft);
 }
 
 .contact-map {
@@ -2091,7 +2123,6 @@ a {
   background: var(--brand-soft);
 }
 
-
 @media (max-width: 1024px) {
   .room-grid,
   .admin-stats-grid {
@@ -2171,14 +2202,22 @@ a {
     padding: 22px;
   }
 
+  .room-card:first-child {
+    grid-template-columns: 1fr;
+  }
+
+  .room-card:first-child .room-card-media {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
 
   .amenity-cell {
-    padding: 24px 20px;
+    padding: 24px 0;
     border-right: none;
   }
 
   .amenity-cell:nth-last-child(2) {
-    border-bottom: 1px solid var(--border-default);
+    border-bottom: 1px solid rgba(255, 253, 249, 0.14);
   }
 
   .room-gallery figure {

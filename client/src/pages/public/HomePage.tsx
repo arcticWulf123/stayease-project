@@ -88,22 +88,22 @@ export function HomePage({
   return (
     <>
       <section id="top" className="home-section hero-pano" aria-labelledby="hero-title">
-        <h1 id="hero-title" className="hero-pano-title">
-          Book a calm room in Baguio City
-        </h1>
-        <p className="hero-pano-context">
-          Pick your dates, see which rooms are free right now, and pay online with GCash, Maya or card.
-        </p>
-        <p className="hero-pano-place">
-          <MapPin size={18} aria-hidden="true" />
-          <span>{address}</span>
-        </p>
+        <div className="hero-pano-copy">
+          <h1 id="hero-title" className="hero-pano-title">
+            Book a calm room in Baguio City
+          </h1>
+          <p className="hero-pano-context">
+            Pick your dates, see which rooms are free right now, and pay online with GCash, Maya or card.
+          </p>
+          <p className="hero-pano-place">
+            <MapPin size={18} aria-hidden="true" />
+            <span>{address}</span>
+          </p>
+        </div>
 
         <figure className="hero-pano-work">
           <img src="/images/property-hero.jpg" alt={`${propertyName} at dusk, with its lit arched terrace and balconies`} />
         </figure>
-
-        <p className="hero-pano-credit">Photo: Gonzalo Facello on Unsplash</p>
 
         <form
           className="hero-pano-action booking-bar"
@@ -141,33 +141,35 @@ export function HomePage({
         </form>
       </section>
 
-      <section id="rooms" className="container home-section rooms-section">
-        <div className="section-header">
-          <div>
-            <h2 className="section-title">Choose your room</h2>
-            <p className="section-lead">Thoughtfully prepared spaces for solo travelers, couples, and families.</p>
+      <section id="rooms" className="home-section rooms-band">
+        <div className="container rooms-section">
+          <div className="section-header">
+            <div>
+              <h2 className="section-title">Choose your room</h2>
+              <p className="section-lead">Thoughtfully prepared spaces for solo travelers, couples, and families.</p>
+            </div>
+            <span className="date-summary-pill">
+              {rooms.length} room {rooms.length === 1 ? "type" : "types"} · {nights} {nights === 1 ? "night" : "nights"}
+            </span>
           </div>
-          <span className="date-summary-pill">
-            {rooms.length} room {rooms.length === 1 ? "type" : "types"} · {nights} {nights === 1 ? "night" : "nights"}
-          </span>
-        </div>
 
-        {loading && <p className="checkout-sub">Checking live room availability...</p>}
-        {error && (
-          <div className="hold-banner" role="alert">
-            <span>Could not load rooms from the server: {error}</span>
-          </div>
-        )}
-        {!loading && !error && rooms.length === 0 && (
-          <p className="checkout-sub">No rooms match your selected dates and guest count. Try adjusting your search.</p>
-        )}
-        {!loading && !error && rooms.length > 0 && (
-          <div className="room-grid">
-            {rooms.map((room) => (
-              <RoomCard key={room.id} room={room} onSelect={onSelectRoom} />
-            ))}
-          </div>
-        )}
+          {loading && <p className="checkout-sub">Checking live room availability...</p>}
+          {error && (
+            <div className="hold-banner" role="alert">
+              <span>Could not load rooms from the server: {error}</span>
+            </div>
+          )}
+          {!loading && !error && rooms.length === 0 && (
+            <p className="checkout-sub">No rooms match your selected dates and guest count. Try adjusting your search.</p>
+          )}
+          {!loading && !error && rooms.length > 0 && (
+            <div className="room-grid">
+              {rooms.map((room) => (
+                <RoomCard key={room.id} room={room} onSelect={onSelectRoom} />
+              ))}
+            </div>
+          )}
+        </div>
       </section>
 
       <section id="amenities" className="home-section amenities-band" aria-labelledby="amenities-title">
