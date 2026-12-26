@@ -85,7 +85,10 @@ export default function App() {
       onAdminClick={() => setView("admin")}
     >
       {view === "my-booking" ? (
-        <MyBookingPage />
+        <MyBookingPage
+          property={property}
+          onBrowseRooms={() => navigateToSection("rooms")}
+        />
       ) : view === "detail" && selectedRoom ? (
         <RoomDetailsPage
           room={selectedRoom}
