@@ -32,7 +32,11 @@ export function RoomCard({ room, onSelect }: RoomCardProps) {
             <strong>₱{room.basePrice.toLocaleString("en-PH")}</strong>{" "}
             <span>/ night</span>
           </p>
-          <Button variant="secondary" onClick={() => onSelect(room)}>
+          <Button
+            variant="secondary"
+            className="room-card-action"
+            onClick={() => onSelect(room)}
+          >
             View Details
           </Button>
         </div>

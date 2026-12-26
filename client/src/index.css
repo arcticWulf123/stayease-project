@@ -629,6 +629,7 @@ a {
 }
 
 .room-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--bg-surface);
@@ -636,6 +637,7 @@ a {
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
+  cursor: pointer;
   transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
 }
 
@@ -643,6 +645,26 @@ a {
   transform: translateY(-4px);
   box-shadow: var(--shadow-md);
   border-color: var(--border-strong);
+}
+
+.room-card:hover .room-card-action {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.room-card:has(.room-card-action:focus-visible) {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.room-card-action::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.room-card-action:focus-visible {
+  outline: none;
 }
 
 .room-card-media {
